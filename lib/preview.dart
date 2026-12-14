@@ -4,4 +4,3 @@ import 'data/preview.dart';
 import 'app.dart';
 
 void main() => runApp(RepaintBoundary(child: Servio(Preview(), preview: true)));
-

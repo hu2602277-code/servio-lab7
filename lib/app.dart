@@ -60,8 +60,9 @@ class Servio extends StatelessWidget {
                   try {
                     await store.logout();
                   } catch (_) {
-                    if (context.mounted)
+                    if (context.mounted) {
                       notice(context, 'Logout failed. Try again.');
+                    }
                   }
                 },
                 icon: const Icon(Icons.logout),
@@ -133,10 +134,11 @@ class _AccessState extends State<Access> {
     });
     try {
       await widget.store.enter(email, password, page == 1);
-      if (mounted)
+      if (mounted) {
         notice(context, page == 1 ? 'Account created.' : 'Welcome back.');
+      }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(
           () => error = e is StateError
               ? e.message
@@ -146,6 +148,7 @@ class _AccessState extends State<Access> {
               ? 'Could not register. Check your password and connection.'
               : 'Check your email, password and connection.',
         );
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -228,7 +231,8 @@ class _AccessState extends State<Access> {
             Text(create ? 'New account' : 'Welcome back', style: headline),
             gap,
             Form(
-              key: form, autovalidateMode: AutovalidateMode.onUserInteraction,
+              key: form,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               child: Column(
                 children: [
                   TextFormField(
@@ -316,11 +320,13 @@ class _ServicesState extends State<Services> {
     if (item == null || !mounted) return;
     try {
       await widget.store.save(widget.uid, item);
-      if (mounted)
+      if (mounted) {
         notice(context, old == null ? 'Service added.' : 'Service updated.');
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         notice(context, 'Unable to save. Check access and try again.');
+      }
     }
   }
 
@@ -474,7 +480,8 @@ class _EditorState extends State<Editor> {
     content: SizedBox(
       width: 400,
       child: Form(
-        key: form, autovalidateMode: AutovalidateMode.onUserInteraction,
+        key: form,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -531,4 +538,3 @@ class _EditorState extends State<Editor> {
     ],
   );
 }
-
